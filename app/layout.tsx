@@ -17,7 +17,7 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "pulse.track — GitHub Activity Observatory",
+  title: "github-tracker — GitHub Activity Observatory",
   icons: {
     icon: "/icon.svg",
   },

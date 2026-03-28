@@ -347,7 +347,7 @@ export default function LandingPage() {
                   <div key={c} style={{ width: 10, height: 10, borderRadius: "50%", background: c }} />
                 ))}
                 <span style={{ marginLeft: 16, fontFamily: "var(--font-space-mono)", fontSize: 11, color: C.dim }}>
-                  pulse.track — live event stream
+                  github-tracker — live event stream
                 </span>
                 <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 7 }}>
                   <span className="live-dot" style={{ display: "inline-block", width: 6, height: 6, borderRadius: "50%", background: C.mint }} />

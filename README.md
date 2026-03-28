@@ -1,4 +1,4 @@
-# pulse.track — GitHub Activity Observatory
+# github-tracker — GitHub Activity Observatory
 
 A real-time GitHub activity tracker built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, and **GSAP** animations. Enter any GitHub username and instantly see their full public event history across all 16 GitHub event types.
 
