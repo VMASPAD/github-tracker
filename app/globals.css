@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #030b14;
+  --foreground: #dbe4f0;
+  --accent-mint: #00ffa3;
+  --accent-blue: #4facfe;
+  --accent-purple: #a78bfa;
+  --accent-yellow: #ffd166;
+  --accent-coral: #ff6b6b;
+  --muted: #56677a;
+  --border: rgba(255, 255, 255, 0.06);
+  --surface: #080f1a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-syne);
+  --font-mono: var(--font-space-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-syne), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #030b14; }
+::-webkit-scrollbar-thumb { background: #1a2040; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00ffa3; }
+
+/* Performance hints */
+.hero-label,
+.hero-line,
+.hero-desc,
+.hero-cta,
+.hero-stats,
+.event-card,
+.feature-item,
+.cta-content,
+.feed-header {
+  will-change: transform, opacity;
+}
+
+/* Live indicator pulse */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 255, 163, 0.4); }
+  50% { opacity: 0.6; box-shadow: 0 0 0 4px rgba(0, 255, 163, 0); }
+}
+
+.live-dot {
+  animation: livePulse 1.8s ease infinite;
+}
+
+/* New event flash */
+@keyframes eventFlash {
+  0% { background-color: rgba(0, 255, 163, 0.08); }
+  100% { background-color: transparent; }
+}
+
+.event-row-new {
+  animation: eventFlash 1.2s ease forwards;
+}
+
+/* Scan line overlay */
+@keyframes scanlines {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 4px; }
+}
+
+/* Grid dot pattern */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Float animation for decorative elements */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.float-anim {
+  animation: floatY 4s ease-in-out infinite;
 }
