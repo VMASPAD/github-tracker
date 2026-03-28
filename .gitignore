@@ -19,7 +19,7 @@ CLAUDE.md
 # next.js
 /.next/
 /out/
-
+skills-lock.json
 # production
 /build
 

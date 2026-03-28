@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# pulse.track — GitHub Activity Observatory
+
+A real-time GitHub activity tracker built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, and **GSAP** animations. Enter any GitHub username and instantly see their full public event history across all 16 GitHub event types.
+
+## Features
+
+- **16 GitHub event types** tracked: pushes, pull requests, issues, forks, stars, releases, wiki edits, discussions, and more
+- **Live demo feed** on the landing page simulating real-time activity
+- **User profile cards** with follower counts, repos, bio, location, and join date
+- **Event type breakdown** with color-coded badges and filter tabs
+- **Terminal-style event feed** with row highlighting and timestamps
+- **GSAP scroll animations** with entrance timelines and counter animations
+- **Dot-grid background** with radial gradient overlays
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| UI Library | React 19 |
+| Styling | Tailwind CSS v4 |
+| Animations | GSAP 3 + ScrollTrigger |
+| Fonts | Syne (headings) · Space Mono (code/labels) |
+| Data | GitHub REST API — unauthenticated, 60 req/hr |
+| Language | TypeScript |
+
+## Project Structure
+
+```
+app/
+├── globals.css        # Tailwind v4 @theme tokens, base styles, keyframes
+├── layout.tsx         # Root layout with Google Font variables and metadata
+├── page.tsx           # Landing page — hero, live demo feed, event catalog
+└── tracker/
+    └── page.tsx       # Tracker page — search, user profile, event feed
+```
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the landing page, then navigate to `/tracker` to search any GitHub username.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Design Tokens
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All design tokens are defined in `app/globals.css` under the `@theme` block and are available as Tailwind utility classes:
 
-## Learn More
+| Token | Tailwind Class example | Value |
+|---|---|---|
+| Background | `bg-background` | `#030b14` |
+| Surface | `bg-surface` | `#080f1a` |
+| Foreground | `text-foreground` | `#dbe4f0` |
+| Muted text | `text-muted` | `#56677a` |
+| Dim text | `text-dim` | `#2a3548` |
+| Border | `border-border` | `rgba(255,255,255,0.06)` |
+| Mint accent | `text-accent-mint` | `#00ffa3` |
+| Blue accent | `text-accent-blue` | `#4facfe` |
+| Purple accent | `text-accent-purple` | `#a78bfa` |
+| Yellow accent | `text-accent-yellow` | `#ffd166` |
+| Coral accent | `text-accent-coral` | `#ff6b6b` |
+| Cyan accent | `text-accent-cyan` | `#00e5ff` |
+| Orange accent | `text-accent-orange` | `#fb923c` |
+| Pink accent | `text-accent-pink` | `#e879f9` |
+| Indigo accent | `text-accent-indigo` | `#818cf8` |
+| Red accent | `text-accent-red` | `#ef4444` |
+| Green accent | `text-accent-green` | `#34d399` |
+| Slate accent | `text-accent-slate` | `#94a3b8` |
 
-To learn more about Next.js, take a look at the following resources:
+Animations are also exposed as tokens (`animate-live-pulse`, `animate-event-flash`, `animate-float`) and the dot-grid pattern is available via the `dot-grid` utility class.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## GitHub API
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The tracker fetches from two public endpoints with no authentication required:
 
-## Deploy on Vercel
+```
+GET https://api.github.com/users/\{username\}
+GET https://api.github.com/users/\{username\}/events/public\?per_page\=100
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The unauthenticated rate limit is **60 requests/hour**. The API returns up to 90 days of public events.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+MIT
