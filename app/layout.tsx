@@ -18,6 +18,9 @@ const spaceMono = Space_Mono({
 
 export const metadata: Metadata = {
   title: "pulse.track — GitHub Activity Observatory",
+  icons: {
+    icon: "/icon.svg",
+  },
   description:
     "Track all 16 GitHub event types across your organization in real-time. Every commit, PR, issue, fork, and star — instantly.",
 };
